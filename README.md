@@ -79,10 +79,10 @@ Reject  Human Review    Notify Receiver
 | Decision rules (verified × fraud × eligible × time window) | 24, full input space | 24/24 | 0 |
 | Verification: valid receipts pass, each single-field corruption (amount, receiver, date, txn ID, sender account) fails | 30 synthetic | 30/30 | 0 |
 | Fund-seizure reconciliation: total balance unchanged after transfer | 50 randomised runs | 50/50 | 0 |
-| Policy retrieval (Pinecone + Gemini embeddings) | 34 golden queries | Hit@3, MRR | 1 per new query, cached |
+| Policy retrieval (Pinecone + Gemini embeddings) | 34 golden queries | Hit@3 100% (34/34), MRR 0.91 | 1 per new query, cached |
 | OCR + LLM field extraction (txn ID, amount, receiver) | 2 real receipts | exact match | cached |
 
-Retrieval and OCR numbers need live keys and are printed by the harness; API responses are cached in `app/evals/` so repeat runs cost nothing.
+OCR needs Tesseract plus an OpenAI key and is printed by the harness; API responses are cached in `app/evals/` so repeat runs cost nothing.
 
 
 
