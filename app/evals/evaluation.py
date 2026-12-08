@@ -214,7 +214,7 @@ def eval_policy_retrieval(top_k=3):
     for cat, cat_hits in by_category.items():
         print(f"  {cat:20} {sum(cat_hits)}/{len(cat_hits)} ({sum(cat_hits)/len(cat_hits):.0%})")
 
-    return {"hit_rate_at_3": hit_rate, "mrr": mrr}
+    return {"hit_rate_at_3": hit_rate, "mrr": mrr, "retrieval_n": len(queries)}
 
 
 # ============================================================
@@ -281,7 +281,7 @@ def run_all():
     print("=" * 70)
     print(f"  Decision rule coverage:      {summary['decision_rule_coverage']:.0%}  (n={summary['decision_cases']}, exhaustive)")
     print(f"  Verification accuracy:       {summary['verification_accuracy_at_scale']:.0%}  (n=30, synthetic)")
-    print(f"  Policy Retrieval Hit@3:      {summary['hit_rate_at_3']:.0%}  (n=33 golden queries)")
+    print(f"  Policy Retrieval Hit@3:      {summary['hit_rate_at_3']:.0%}  (n={summary['retrieval_n']} golden queries)")
     print(f"  Policy Retrieval MRR:        {summary['mrr']:.2f}")
     print(f"  OCR Field Accuracy:          {summary['ocr_accuracy']:.0%}  (n={summary['ocr_n']} — small, deliberate)")
     print(f"  Financial Reconciliation:    {summary['reconciliation_pass_rate']:.0%}  (n=50 runs)")
